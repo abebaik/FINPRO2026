@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gathering Akbar Lintas Angkatan 2005 - 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Header / Hero -->
+  <header class="bg-indigo-900 text-white py-12 px-4 text-center">
+    <span class="bg-indigo-700 text-xs uppercase tracking-widest px-3 py-1 rounded-full">FINPRO 2026</span>
+    <h1 class="text-3xl md:text-5xl font-bold mt-4">NAMA ACARA</h1>
+    <p class="text-indigo-200 text-lg mt-2">isi sesuatu</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm">
+      <div class="bg-indigo-800/80 px-4 py-2 rounded-lg">📅 Sabtu, 6 Februari 2027 | 15.00 – 20.00 WIB</div>
+      <div class="bg-indigo-800/80 px-4 py-2 rounded-lg">📍 Syahida Inn UIN Syarif Hidayatullah</div>
+    </div>
+    <a href="#daftar" class="inline-block mt-8 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3 rounded-xl transition">Daftar Sekarang</a>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-12">
+
+    <!-- Informasi Lokasi & Rundown -->
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-indigo-900 mb-3">📍 Lokasi & Akses</h2>
+        <p class="text-sm text-slate-600 mb-2"><strong>Syahida Inn UIN Syarif Hidayatullah</strong></p>
+        <p class="text-sm text-slate-600 mb-4">Registrasi ulang dilakukan di meja panitia Lobby Utama dengan menunjukkan QR Code kartu peserta.</p>
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
+          <strong>Info Penjemputan:</strong> Panitia menyediakan titik kumpul penjemputan dari stasiun/terminal terdekat (jadwal final diinfokan H-3 di grup).
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-indigo-900 mb-3">🕒 Rundown Acara</h2>
+        <ul class="text-sm space-y-2 text-slate-700">
+          <li><strong>08.00 – 09.00:</strong> Registrasi Lobby & Scan QR</li>
+          <li><strong>09.00 – 10.00:</strong> Pembukaan & Sambutan Lintas Angkatan</li>
+          <li><strong>10.00 – 12.00:</strong> Sesi Sharing & Games Angkatan 2005–2026</li>
+          <li><strong>12.00 – 13.30:</strong> Ishoma & Makan Siang Bersama</li>
+          <li><strong>13.30 – 15.00:</strong> Foto Bersama, Doorprize & Penutup</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Form Pendaftaran -->
+    <section id="daftar" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold text-indigo-900 mb-1">Formulir Pendaftaran Peserta</h2>
+      <p class="text-sm text-slate-500 mb-6">Nomor kedatangan (contoh: <code class="bg-slate-100 px-1 rounded">2025-1</code>) akan dibuat otomatis sesuai urutan pendaftar di angkatan Anda.</p>
+
+      <form id="regForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Nama Lengkap *</label>
+          <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Angkatan (2005 – 2026) *</label>
+            <select id="angkatan" required class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600"></select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Estimasi Nomor Kedatangan</label>
+            <input type="text" id="previewNomor" readonly class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 font-mono font-bold text-indigo-700">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Alergi / Pantangan Makanan</label>
+          <input type="text" id="alergi" placeholder="Contoh: Tidak ada / Alergi udang / Vegetarian" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Opsi Penjemputan (Tentatif / Belum Pasti)</label>
+          <select id="jemput" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600">
+            <option value="Belum Pasti">Belum Pasti (Menyusul)</option>
+            <option value="Perlu Dijemput">Perlu Dijemput Panitia</option>
+            <option value="Berangkat Mandiri">Tidak (Berangkat Mandiri)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">Daftar & Buat Kartu QR</button>
+      </form>
+    </section>
+
+    <!-- Hasil Kartu QR Code -->
+    <section id="kartuSection" class="hidden bg-indigo-950 text-white p-6 md:p-8 rounded-2xl text-center">
+      <h3 class="text-xl font-bold text-amber-400">Kartu Registrasi Lobby Anda</h3>
+      <p class="text-xs text-indigo-200 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
+      <div class="bg-white text-slate-900 max-w-xs mx-auto mt-6 p-5 rounded-xl shadow-lg">
+        <div id="qrcode" class="flex justify-center my-2"></div>
+        <p id="cardKode" class="text-2xl font-mono font-extrabold text-indigo-700 mt-3"></p>
+        <p id="cardNama" class="font-bold text-base mt-1"></p>
+        <p id="cardDetail" class="text-xs text-slate-500 mt-1"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Nanti diisi URL Web App dari Google Apps Script
+    const SCRIPT_URL = "";
+
+    const selectAngkatan = document.getElementById('angkatan');
+    const previewNomor = document.getElementById('previewNomor');
+    let dataPeserta = JSON.parse(localStorage.getItem('gathering_peserta') || '[]');
+
+    for (let thn = 2026; thn >= 2005; thn--) {
+      const opt = document.createElement('option');
+      opt.value = thn;
+      opt.textContent = 'Angkatan ' + thn;
+      selectAngkatan.appendChild(opt);
+    }
+
+    function hitungNomor(angkatan) {
+      const jumlah = dataPeserta.filter(p => p.angkatan == angkatan).length;
+      return `${angkatan}-${jumlah + 1}`;
+    }
+
+    function updatePreview() {
+      previewNomor.value = hitungNomor(selectAngkatan.value);
+    }
+    selectAngkatan.addEventListener('change', updatePreview);
+    updatePreview();
+
+    document.getElementById('regForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Memproses pendaftaran...';
+
+      const nama = document.getElementById('nama').value.trim();
+      const angkatan = selectAngkatan.value;
+      const alergi = document.getElementById('alergi').value.trim() || 'Tidak ada';
+      const jemput = document.getElementById('jemput').value;
+      let kodeFinal = hitungNomor(angkatan);
+
+      // Jika sudah dihubungkan ke Google Sheets
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({ nama, angkatan, alergi, jemput })
+          });
+          const hasil = await res.json();
+          if (hasil.kode) kodeFinal = hasil.kode;
+        } catch (err) {
+          alert('Gagal terhubung ke server, menyimpan secara lokal.');
+        }
+      }
+
+      dataPeserta.push({ kode: kodeFinal, nama, angkatan, alergi, jemput });
+      localStorage.setItem('gathering_peserta', JSON.stringify(dataPeserta));
+      updatePreview();
+
+      // Tampilkan Kartu QR
+      document.getElementById('kartuSection').classList.remove('hidden');
+      document.getElementById('cardKode').textContent = kodeFinal;
+      document.getElementById('cardNama').textContent = nama;
+      document.getElementById('cardDetail').textContent = `Angkatan ${angkatan} • Alergi: ${alergi} • Jemput: ${jemput}`;
+      
+      const qrBox = document.getElementById('qrcode');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: kodeFinal, width: 160, height: 160 });
+
+      document.getElementById('kartuSection').scrollIntoView({ behavior: 'smooth' });
+      btn.disabled = false;
+      btn.textContent = 'Daftar & Buat Kartu QR';
+      this.reset();
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
