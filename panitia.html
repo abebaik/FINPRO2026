@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanner Absensi Lobby - Panitia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex flex-col items-center p-4 font-sans">
+
+  <header class="text-center my-4">
+    <span class="bg-amber-400 text-slate-900 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Akses Panitia Lobby</span>
+    <h1 class="text-2xl font-bold mt-2">Scanner Registrasi QR</h1>
+    <p class="text-slate-400 text-xs mt-1">Arahkan kamera ke QR Code kartu peserta</p>
+  </header>
+
+  <!-- Area Kamera -->
+  <div class="w-full max-w-sm bg-slate-800 p-3 rounded-2xl border border-slate-700 shadow-lg">
+    <div id="reader" class="rounded-xl overflow-hidden"></div>
+  </div>
+
+  <!-- Hasil Scan -->
+  <div id="hasilBox" class="w-full max-w-sm mt-5 p-5 rounded-2xl bg-slate-800 border border-slate-700 text-center hidden">
+    <p id="statusText" class="text-sm font-bold uppercase tracking-wider"></p>
+    <p id="kodePeserta" class="text-3xl font-mono font-extrabold text-amber-400 my-1"></p>
+    <p id="namaPeserta" class="text-lg font-bold"></p>
+    <p id="detailPeserta" class="text-xs text-slate-300 mt-1"></p>
+    <button onclick="lanjutScan()" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-500 py-2.5 rounded-xl font-bold text-sm transition">Scan Peserta Berikutnya</button>
+  </div>
+
+  <!-- Input Manual Cadangan -->
+  <div class="w-full max-w-sm mt-6 bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
+    <p class="text-xs text-slate-400 mb-2">Kendala kamera? Ketik kode kedatangan manual:</p>
+    <div class="flex gap-2">
+      <input type="text" id="manualKode" placeholder="Contoh: 2025-1" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono uppercase focus:outline-none focus:border-amber-400">
+      <button onclick="cekKodeManual()" class="bg-amber-400 text-slate-900 font-bold px-4 py-2 rounded-lg text-sm">Check-in</button>
+    </div>
+  </div>
+
+  <script>
+    // TEMPELKAN URL WEB APP APPS SCRIPT ANDA DI SINI (SAMA SEPERTI DI index.html)
+    const SCRIPT_URL = "TEMPEL_URL_APPS_SCRIPT_ANDA_DI_SINI";
+
+    let isProcessing = false;
+    let html5QrcodeScanner;
+
+    async function prosesAbsensi(kode) {
+      if (isProcessing) return;
+      isProcessing = true;
+
+      const hasilBox = document.getElementById('hasilBox');
+      const statusText = document.getElementById('statusText');
+      const kodePeserta = document.getElementById('kodePeserta');
+      const namaPeserta = document.getElementById('namaPeserta');
+      const detailPeserta = document.getElementById('detailPeserta');
+
+      hasilBox.classList.remove('hidden', 'border-emerald-500', 'border-rose-500');
+      statusText.className = "text-sm font-bold uppercase tracking-wider text-amber-400";
+      statusText.textContent = "Memverifikasi ke Spreadsheet...";
+      kodePeserta.textContent = kode;
+      namaPeserta.textContent = "";
+      detailPeserta.textContent = "";
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?kode=${encodeURIComponent(kode)}`);
+        const data = await res.json();
+
+        if (data.status === "sukses") {
+          hasilBox.classList.add('border-emerald-500');
+          statusText.className = "text-sm font-bold uppercase tracking-wider text-emerald-400";
+          statusText.textContent = "✅ BERHASIL CHECK-IN";
+          namaPeserta.textContent = data.nama;
+          detailPeserta.textContent = `Angkatan ${data.angkatan} • Alergi: ${data.alergi}`;
+        } else {
+          hasilBox.classList.add('border-rose-500');
+          statusText.className = "text-sm font-bold uppercase tracking-wider text-rose-400";
+          statusText.textContent = "❌ KODE TIDAK DITEMUKAN";
+          namaPeserta.textContent = "Data tidak ada di Spreadsheet";
+        }
+      } catch (err) {
+        statusText.className = "text-sm font-bold uppercase tracking-wider text-rose-400";
+        statusText.textContent = "⚠️ GAGAL TERHUBUNG KE SERVER";
+      }
+    }
+
+    function onScanSuccess(decodedText) {
+      if (!isProcessing) {
+        html5QrcodeScanner.pause();
+        prosesAbsensi(decodedText.trim());
+      }
+    }
+
+    function lanjutScan() {
+      isProcessing = false;
+      document.getElementById('hasilBox').classList.add('hidden');
+      html5QrcodeScanner.resume();
+    }
+
+    function cekKodeManual() {
+      const val = document.getElementById('manualKode').value.trim();
+      if (val) {
+        isProcessing = false;
+        prosesAbsensi(val);
+        document.getElementById('manualKode').value = '';
+      }
+    }
+
+    html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: { width: 220, height: 220 } }, false);
+    html5QrcodeScanner.render(onScanSuccess);
+  </script>
+</body>
+</html>
